@@ -1,0 +1,25 @@
+# Broke Lah!: Heartland Sim
+
+> Official Singapore survival & 450W Multi-Pot cooking game by KAS Studio (South Jakarta, Indonesia). Play free & 100% offline on iOS, Android, and Web at https://brokelah.com.
+
+## Overview
+- **Title:** Broke Lah!: Heartland Sim (`KAS-17` • `id.kasstudio.brokelah`)
+- **Publisher / Developer:** KAS Studio (`https://kasstudio.id/`)
+- **Primary Website:** `https://brokelah.com/`
+- **Instant Browser Playable:** `https://brokelah.com/play/`
+- **Version:** `v1.2.1`
+- **Price:** Free (`SGD S$0`), 100% offline MRT play, zero forced mid-run pop-up ads
+- **Languages:** Authentic Singlish & Standard Singapore English (live in-game switch)
+- **Support & Press:** `brokelah@kasstudio.id`
+- **Data Privacy (PDPA 2012 & UU PDP):** `privacy@kasstudio.id` (`https://brokelah.com/privacy.html`)
+
+## Core Pages
+- [Home & Interactive 450W Multi-Pot Sandbox](https://brokelah.com/)
+- [Instant Browser Web Demo & #BLH Daily Sprint](https://brokelah.com/play/)
+- [Blk 404 Survival Guide & All 36 Multi-Pot Recipes](https://brokelah.com/guide.html)
+- [About Broke Lah! & KAS Studio](https://brokelah.com/about.html)
+- [Press & Creator Kit](https://brokelah.com/press.html)
+- [Support](https://brokelah.com/support.html)
+- [Contact](https://brokelah.com/contact.html)
+- [Privacy Policy](https://brokelah.com/privacy.html)
+- [Full Reference Markdown](https://brokelah.com/llms-full.txt)

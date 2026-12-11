@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en-SG" data-edition="sg" data-standalone="true">
+  <head>
+    <meta charset="UTF-8" />
+    <base href="/play/game/" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>Broke Lah!: Heartland Sim — Play Official Singapore Web Demo | KAS Studio</title>
+    <meta
+      name="description"
+      content="Survive 11 days till payday in HDB Blk 404 Common Room B on S$100. Pack the 5x4 shared fridge, cook 36 Multi-Pot recipes under 450W & play 100% offline!"
+    />
+    <meta name="theme-color" content="#16262E" />
+    <meta name="color-scheme" content="only light" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_SG" />
+    <meta property="og:site_name" content="Broke Lah!" />
+    <meta property="og:title" content="Broke Lah!: Heartland Sim" />
+    <meta
+      property="og:description"
+      content="Payday GIRO vanished in 4 seconds! Guard your SimplyGo MRT fare, cook 36 Multi-Pot dishes under 450W & share your FairValue Blk 404 Slip!"
+    />
+    <meta property="og:image" content="/play/game/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Broke Lah!: Heartland Sim — Singapore Heartland Survival &amp; Multi-Pot Sim"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Broke Lah!: Heartland Sim" />
+    <meta
+      property="twitter:description"
+      content="Survive 11 broke days in Singapore HDB Blk 404 on S$100 with zero Ah Long debt. Hunt Yellow-Tag deals, cook under 450W & reach the 1st!"
+    />
+    <meta name="twitter:image" content="/play/game/og-image.png" />
+    <meta
+      name="twitter:image:alt"
+      content="Broke Lah! — 4 Blk 404 Tenants, 5x4 Shared HDB Fridge &amp; 450W Potty Lah Multi-Pot"
+    />
+    <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F27D42'/%3E%3Ccircle cx='32' cy='35' r='19' fill='%23FFF5E4' stroke='%232C1E26' stroke-width='4'/%3E%3Crect x='17' y='21' width='30' height='7' rx='3' fill='%23FFD166' stroke='%232C1E26' stroke-width='3'/%3E%3Ccircle cx='25' cy='37' r='3' fill='%232C1E26'/%3E%3Ccircle cx='39' cy='37' r='3' fill='%232C1E26'/%3E%3Cpath d='M26 44 Q32 49 38 44' fill='none' stroke='%232C1E26' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <link id="app-touch-icon" rel="apple-touch-icon" href="assets-sg/apple-touch-icon.png" />
+    <script type="module" crossorigin src="/play/game/assets/index-Isa9lZtZ.js"></script>
+    <link rel="modulepreload" crossorigin href="/play/game/assets/game-locales-DGdHSnS2.js">
+    <link rel="modulepreload" crossorigin href="/play/game/assets/game-rendering-Cy9UqoQv.js">
+    <link rel="modulepreload" crossorigin href="/play/game/assets/vendor-firebase-BLA43PKu.js">
+    <link rel="modulepreload" crossorigin href="/play/game/assets/vendor-capacitor-DLVRJCam.js">
+    <link rel="stylesheet" crossorigin href="/play/game/assets/index-De6-0UXr.css">
+    <script defer src="https://admin.kasstudio.id/beacon.js" data-brand="broke-lah"></script>
+  </head>
+  <body>
+    <div id="app">
+      <!-- Serene Minimalist Desktop Backdrop -->
+      <div class="desktop-backdrop" aria-hidden="true">
+        <div class="alley-glow"></div>
+        <aside class="desktop-caption">
+          <div class="caption-kicker">HDB BLK 404 • SINGAPORE</div>
+          <div class="caption-title">Broke Lah!</div>
+          <div class="caption-sub">11 Days Till Payday • SG Heartland Sim</div>
+          <div class="caption-keys">
+            <div><kbd>Klik / Tap</kbd><span>Shop, Cook &amp; Hustle</span></div>
+            <div><kbd>Drag</kbd><span>Pack HDB Fridge &amp; Multi-Pot</span></div>
+            <div><kbd>R</kbd><span>Rotate Fridge Item</span></div>
+            <div><kbd>Space</kbd><span>Room Switch / Vent Steam</span></div>
+            <div><kbd>M</kbd><span>Mute Audio</span></div>
+          </div>
+          <div class="desktop-kas-badge">
+            <span>Crafted with Heart by</span>
+            <img src="kas-studio-logo.svg" alt="KAS Studio" />
+          </div>
+        </aside>
+      </div>
+
+      <!-- Portrait 9:16 Game Viewport -->
+      <div id="game-shell" class="game-shell">
+        <canvas id="game-canvas"></canvas>
+
+        <!-- Subtle Ibu Kos Nighttime Patrol Edge Vignette -->
+        <div id="ibukos-vignette" class="ibukos-vignette" aria-hidden="true"></div>
+
+        <!-- True 2-Row <=74px Top Survival HUD (44px touch targets) -->
+        <header id="hud-top" class="hud-top hidden">
+          <div class="hud-row-1">
+            <div class="calendar-pill" id="hud-date-pill" title="Tanggal Kos">
+              <span class="cal-top">
+                <span class="cal-tag">DAY</span>
+                <span class="cal-num" id="hud-day-num">20</span>
+                <span class="cal-sub" id="hud-day-label">MON</span>
+              </span>
+              <span class="cal-countdown" id="hud-countdown">11 days left</span>
+            </div>
+
+            <div class="wallet-pill" id="hud-wallet-pill">
+              <div class="wallet-top-line">
+                <span class="wallet-val" id="hud-money">—</span>
+                <span class="wallet-krl-chip hidden" id="hud-krl-badge">SimplyGo S$5</span>
+              </div>
+              <span class="wallet-sub" id="hud-jatah">—</span>
+            </div>
+
+            <div class="hud-actions">
+              <button class="icon-btn" id="btn-pause" title="Jeda" aria-label="Pause"></button>
+            </div>
+          </div>
+
+          <div class="hud-row-2">
+            <div class="hud-meters">
+              <div class="meter-chip" id="meter-gut" title="Gastric Health &amp; Instant Noodle Limit">
+                <span class="meter-svg" id="ico-gut"></span>
+                <div class="meter-track"><div class="meter-fill gut" id="bar-gut" style="width: 80%"></div></div>
+                <span class="meter-num" id="val-gut">80</span>
+                <span class="gerd-mini-pips hidden" id="gerd-pips" title="Mie Polos Beruntun (0/4)"></span>
+              </div>
+              <div class="meter-chip" id="meter-sanity" title="Sanity &amp; Morale">
+                <span class="meter-svg" id="ico-sanity"></span>
+                <div class="meter-track"><div class="meter-fill sanity" id="bar-sanity" style="width: 80%"></div></div>
+                <span class="meter-num" id="val-sanity">80</span>
+              </div>
+              <div class="meter-chip" id="meter-power" title="Token Listrik 450VA">
+                <span class="meter-svg" id="ico-power"></span>
+                <div class="meter-track"><div class="meter-fill power" id="bar-power" style="width: 65%"></div></div>
+                <span class="meter-num" id="val-power">65%</span>
+              </div>
+            </div>
+            <div class="phase-strip" id="phase-strip">
+              <span class="phase-badge" id="phase-badge">DISKON</span>
+              <span class="phase-timer" id="phase-timer">CHILL</span>
+            </div>
+          </div>
+
+          <div class="hud-today hidden" id="hud-today">
+            <button class="today-chip trinket hidden" id="hud-trinket" type="button"></button>
+            <button class="today-chip" id="hud-event" type="button"></button>
+            <button class="today-chip target" id="hud-target" type="button"></button>
+          </div>
+        </header>
+
+        <!-- Dynamic Callout Toast -->
+        <div id="callout-layer" class="callout-layer" aria-live="polite"></div>
+
+        <!-- Midnight Smartphone Drama & Day Summary Overlay -->
+        <div id="phone-overlay" class="phone-overlay hidden"></div>
+
+        <!-- v1.2: 16:45 PULANG NGANTOR COMMUTE MICRO-EVENT OVERLAY -->
+        <section id="screen-pulang-ngantor" class="screen-overlay modal-screen pulang-screen hidden" aria-live="polite">
+          <div class="modal-card pulang-card">
+            <div class="pulang-top-bar">
+              <span class="pulang-kicker" id="pulang-kicker">16:45 • PULANG NGANTOR</span>
+              <span class="pulang-timer" id="pulang-timer">8s</span>
+            </div>
+            <div class="drama-progress-track pulang-progress-wrap">
+              <div class="drama-progress-fill" id="pulang-progress-bar" style="width: 100%"></div>
+            </div>
+            <h2 class="pulang-title" id="pulang-title">—</h2>
+            <p class="pulang-prompt" id="pulang-prompt">—</p>
+            <div class="pulang-choices" id="pulang-choices"></div>
+            <button id="btn-pulang-vip-skip" class="btn-vip-skip hidden" type="button"></button>
+          </div>
+        </section>
+
+        <!-- v1.2: WEEKEND HUSTLE VS REBAHAN CHOICE MODAL (Days 25 & 26) -->
+        <section id="screen-weekend-choice" class="screen-overlay modal-screen hidden">
+          <div class="modal-card weekend-choice-card">
+            <div class="sheet-handle"></div>
+            <span class="summary-tag" id="weekend-choice-tag">SABTU • AKHIR PEKAN</span>
+            <h2 id="weekend-choice-title">Akhir Pekan Tiba!</h2>
+            <p class="modal-sub" id="weekend-choice-sub">Mau kejar cuan tambahan di luar atau rebahan pulihkan tenaga di kamar kos?</p>
+            <div class="weekend-options">
+              <button id="btn-weekend-hustle" class="weekend-opt-btn opt-hustle" type="button">
+                <div class="weekend-opt-head">
+                  <strong id="weekend-hustle-title">Cari Cuan Akhir Pekan</strong>
+                  <span class="weekend-opt-pill" id="weekend-hustle-pill">+S$15–S$35</span>
+                </div>
+                <span class="weekend-opt-desc" id="weekend-hustle-desc">Ikut mini-game akhir pekan &amp; tambah uang belanja</span>
+              </button>
+              <button id="btn-weekend-rebahan" class="weekend-opt-btn opt-rebahan" type="button">
+                <div class="weekend-opt-head">
+                  <strong id="weekend-rebahan-title">Rebahan Seharian di Kos</strong>
+                  <span class="weekend-opt-pill" id="weekend-rebahan-pill">+18 Waras • +6 Gizi</span>
+                </div>
+                <span class="weekend-opt-desc" id="weekend-rebahan-desc">Pulih tenaga, hemat listrik +4%, &amp; hapus 1 beban pikiran</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- v1.2: SPLIT SIMPLYGO WALLET BREAK-GLASS CONFIRMATION MODAL -->
+        <section id="screen-krl-break" class="screen-overlay modal-screen krl-break-screen hidden">
+          <div class="modal-card krl-break-card">
+            <div class="krl-break-badge" id="krl-break-badge">SIMPLYGO RESERVE LOCKED</div>
+            <h2 id="krl-break-title">Break SimplyGo MRT Reserve?</h2>
+            <p class="modal-sub" id="krl-break-body">
+              This S$5 SimplyGo pocket is locked for tomorrow&apos;s bus and MRT commute. If your end-of-night cash drops below S$5, you will have to walk to work (-14 Gut &amp; -10 Sanity).
+            </p>
+            <div class="modal-btns">
+              <button id="btn-krl-break-confirm" class="btn-secondary krl-danger-btn" type="button">BREAK SIMPLYGO RESERVE</button>
+              <button id="btn-krl-break-cancel" class="btn-hero-start compact" type="button">BATAL, CARI YANG HEMAT</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- STAGE 1: STUDIO SPLASH INTRO (1.6s or Tap to Skip) -->
+        <section id="screen-splash" class="screen-overlay splash-screen">
+          <div class="splash-inner">
+            <div class="splash-kicker" id="splash-kicker">CRAFTED WITH HEART BY</div>
+            <div id="splash-logo-slot"></div>
+            <div class="splash-tagline" id="splash-tagline">Tactile Worlds • Singapore</div>
+            <div class="splash-bar"><span></span></div>
+          </div>
+        </section>
+
+        <!-- STAGE 2: CLEAN FULL-BLEED ANIMATED LANDING PAGE (ANTI-BILLBOARD: 6 CLEAN CONTROLS) -->
+        <section id="screen-title" class="screen-overlay landing-screen hidden">
+          <div class="title-top-bar">
+            <div class="title-top-left">
+              <div class="edition-switcher" role="group" aria-label="Game Edition">
+                <button type="button" class="edition-pill-btn active" data-edition-switch="id">🇮🇩 ID</button>
+                <button type="button" class="edition-pill-btn" data-edition-switch="sg">🇸🇬 SG</button>
+              </div>
+              <button id="btn-title-lang" class="title-util-pill" type="button" data-lang-toggle aria-label="Switch Language">ID</button>
+            </div>
+            <button id="btn-title-mute" class="title-util-pill icon-only" type="button" aria-label="Toggle Audio"></button>
+          </div>
+
+          <header class="landing-hero">
+            <div id="landing-logo-slot" class="landing-logo-slot"></div>
+            <h1 class="landing-title" id="landing-title">TANGGAL TUA</h1>
+            <p class="landing-sub">Bertahan 11 Hari • Tanpa Pinjol</p>
+          </header>
+
+          <footer class="landing-dock">
+            <button id="btn-resume-run" class="btn-hero-start btn-hero-resume hidden" type="button">
+              <span id="resume-run-label">LANJUTKAN TGL 20</span>
+            </button>
+            <button id="btn-open-setup" class="btn-hero-start" type="button">
+              <span>MULAI BERTAHAN</span>
+              <span class="btn-arrow" id="ico-start-arrow"></span>
+            </button>
+
+            <div class="landing-nav-row" id="landing-nav-row">
+              <button id="btn-title-upgrades" class="nav-pill" type="button">
+                <span class="nav-ico" id="ico-nav-home"></span>
+                <span id="lbl-nav-upgrade">Kamar Kos</span>
+                <em id="title-savings">—</em>
+              </button>
+              <button id="btn-title-recipes" class="nav-pill" type="button">
+                <span class="nav-ico" id="ico-nav-book"></span>
+                <span id="lbl-nav-recipe">Resep</span>
+                <em><span id="title-recipe-count">0</span>/<span id="title-recipe-total">36</span></em>
+              </button>
+              <button id="btn-title-missions" class="nav-pill" type="button">
+                <span class="nav-ico" id="ico-nav-trophy"></span>
+                <span id="lbl-nav-mission">Harian &amp; Misi</span>
+                <em id="title-mission-badge">0/10</em>
+              </button>
+            </div>
+            <button id="btn-title-vip" class="btn-title-vip hidden" type="button">
+              ★ TOKO VIP &amp; PAKET HEMAT • Mulai Rp9rb
+            </button>
+          </footer>
+        </section>
+
+        <!-- STAGE 3: ZERO-SCROLL PRE-RUN SETUP SHEET (Resident Cards + Collapsible Conditions) -->
+        <section id="screen-setup" class="screen-overlay sheet-backdrop hidden">
+          <div class="setup-sheet">
+            <div class="sheet-handle"></div>
+            <div class="sheet-header">
+              <div>
+                <h2>Persiapan Tanggal 20</h2>
+                <p>Pilih anak kos untuk bulan ini</p>
+              </div>
+              <button id="btn-close-setup" class="icon-btn" aria-label="Close"></button>
+            </div>
+
+            <div class="setup-scroll-body">
+              <div class="setup-section">
+                <div class="setup-label" id="setup-tenant-label">ANAK KOS</div>
+                <div class="char-cards">
+                  <button class="char-card active" data-char="raka" type="button">
+                    <canvas data-portrait="raka" width="88" height="88"></canvas>
+                    <div class="char-meta"><strong data-char-name="raka">Raka</strong><span data-char-sub="raka">Karyawan</span></div>
+                  </button>
+                  <button class="char-card" data-char="dinda" type="button">
+                    <canvas data-portrait="dinda" width="88" height="88"></canvas>
+                    <div class="char-meta"><strong data-char-name="dinda">Dinda</strong><span data-char-sub="dinda">Mahasiswi</span></div>
+                  </button>
+                  <button class="char-card" data-char="bayu" type="button">
+                    <canvas data-portrait="bayu" width="88" height="88"></canvas>
+                    <div class="char-meta"><strong data-char-name="bayu">Bayu</strong><span data-char-sub="bayu">Ojol</span></div>
+                  </button>
+                  <button class="char-card" data-char="sari" type="button">
+                    <canvas data-portrait="sari" width="88" height="88"></canvas>
+                    <div class="char-meta"><strong data-char-name="sari">Sari</strong><span data-char-sub="sari">SPG Mal</span></div>
+                  </button>
+                </div>
+                <div class="mode-desc-box" id="setup-char-desc">Aturan dasar.</div>
+              </div>
+
+              <button id="setup-conditions-toggle" class="setup-conditions-bar" type="button" aria-expanded="false">
+                <div class="setup-conditions-meta">
+                  <span class="setup-conditions-kicker" id="setup-conditions-kicker">KONDISI BULAN INI</span>
+                  <strong id="setup-conditions-summary">Biasa • Kasta 1</strong>
+                </div>
+                <span class="setup-conditions-cta" id="setup-conditions-cta">Ubah ▾</span>
+              </button>
+
+              <div id="setup-conditions-drawer" class="setup-conditions-drawer hidden">
+                <div class="setup-section">
+                  <div class="setup-label" id="setup-kasta-label">KASTA KOS</div>
+                  <div class="kasta-row">
+                    <button id="btn-kasta-down" class="kasta-step" type="button" aria-label="Turunkan Kasta">-</button>
+                    <div class="kasta-info">
+                      <strong id="kasta-name">Kasta 1 • Anak Baru</strong>
+                      <span id="kasta-adds">Aturan dasar</span>
+                    </div>
+                    <button id="btn-kasta-up" class="kasta-step" type="button" aria-label="Naikkan Kasta">+</button>
+                  </div>
+                </div>
+
+                <div class="setup-section">
+                  <div class="setup-label" id="setup-mod-label">TANTANGAN BULAN</div>
+                  <div class="mode-grid">
+                    <button class="mode-card active" data-mod="normal" id="mod-normal" type="button">
+                      <span class="mode-ico" id="ico-mod-normal"></span>
+                      <strong data-mod-name="normal">Biasa</strong>
+                    </button>
+                    <button class="mode-card" data-mod="hujan" id="mod-hujan" type="button">
+                      <span class="mode-ico" id="ico-mod-hujan"></span>
+                      <strong data-mod-name="hujan">Hujan</strong>
+                    </button>
+                    <button class="mode-card" data-mod="kondangan" id="mod-kondangan" type="button">
+                      <span class="mode-ico" id="ico-mod-kondangan"></span>
+                      <strong data-mod-name="kondangan">Kondangan</strong>
+                    </button>
+                    <button class="mode-card" data-mod="ramadan" id="mod-ramadan" type="button">
+                      <span class="mode-ico" id="ico-mod-ramadan"></span>
+                      <strong data-mod-name="ramadan">Ramadan</strong>
+                    </button>
+                  </div>
+                  <div class="mode-desc-box" id="setup-mode-desc">
+                    Bertahan 11 hari standar anak kos Jakarta dengan harga pasar dinamis.
+                  </div>
+                </div>
+
+                <div class="setup-section">
+                  <button class="santai-toggle setup-santai" type="button" data-santai-toggle>CHILL MODE: OFF</button>
+                  <div class="santai-note" id="setup-santai-note">Market, kitchen, and night chats with no countdown timer. Not available in Daily Sprint (#BLH).</div>
+                </div>
+              </div>
+
+              <button id="setup-expansion-pill" class="setup-expansion-pill" type="button">
+                Skenario Ekstra: Skripsi &amp; Kondangan →
+              </button>
+            </div>
+
+            <div class="setup-footer">
+              <button id="btn-play" class="btn-hero-start compact" type="button">
+                <span>GAS TANGGAL 20</span>
+                <span class="btn-arrow" id="ico-go-arrow"></span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- STAGE 4: RUN-1 M-BANKING GAJIKU / DIGIBANK PAYLAH SPLASH + CLASSIC CHARACTER PROLOGUE -->
+        <section id="screen-prologue" class="screen-overlay prologue-screen hidden">
+          <!-- v1.2 Interactive Run-1 Raka/Ryan Salary Splash -->
+          <div class="mbanking-card hidden" id="prologue-mbanking-card">
+            <div class="mbank-header">
+              <span class="mbank-brand" id="mbank-brand">M-BANKING GAJIKU</span>
+              <span class="mbank-date" id="mbank-date">20TH • 09:02 SGT</span>
+            </div>
+            <div class="mbank-balance-box" id="mbank-balance-box">
+              <span class="mbank-lbl" id="mbank-balance-lbl">SALDO REKENING AKTIF</span>
+              <div class="mbank-val" id="mbank-balance-val">S$3,500</div>
+              <div class="mbank-split-pill hidden" id="mbank-split-pill">
+                Spendable S$95 • <b>SimplyGo S$5 Locked</b>
+              </div>
+            </div>
+            <div class="mbank-ledger" id="mbank-ledger">
+              <div class="mbank-row is-credit" data-mbank-step="0">
+                <span data-mbank-lbl="0">Gaji Kantor Masuk</span>
+                <b data-mbank-amt="0">+S$3,500</b>
+              </div>
+              <div class="mbank-row is-debit hidden" data-mbank-step="1">
+                <span data-mbank-lbl="1">Blk 404 Common Room B Rent (GIRO)</span>
+                <b data-mbank-amt="1">-S$1,100</b>
+              </div>
+              <div class="mbank-row is-debit hidden" data-mbank-step="2">
+                <span data-mbank-lbl="2">Token Awal, Kuota &amp; BPJS</span>
+                <b data-mbank-amt="2">-S$600</b>
+              </div>
+              <div class="mbank-row is-debit hidden" data-mbank-step="3">
+                <span data-mbank-lbl="3">Cicilan Laptop Kerja</span>
+                <b data-mbank-amt="3">-S$1,000</b>
+              </div>
+              <div class="mbank-row is-ibu hidden" id="mbank-row-ibu">
+                <span id="mbank-ibu-lbl">Transfer Ibu &amp; Adek di Kampung</span>
+                <b id="mbank-ibu-amt">-S$1,000</b>
+              </div>
+            </div>
+            <p class="mbank-quote" id="mbank-quote">
+              "Gaji cuma numpang lewat... tapi kiriman buat Ibu di kampung gak boleh telat."
+            </p>
+            <button id="btn-mbank-send-ibu" class="btn-hero-start compact mbank-ibu-btn hidden" type="button">
+              <span>PAYNOW TO MUM (-S$1,000)</span>
+            </button>
+            <button id="btn-mbank-start-run" class="btn-hero-start compact hidden" type="button">
+              <span>MULAI BERTAHAN • TANGGAL 20 →</span>
+            </button>
+          </div>
+
+          <!-- Classic Run 2+ Character Prologue Card -->
+          <div class="transfer-card" id="prologue-classic-card">
+            <div class="transfer-badge" id="prologue-badge">TANGGAL 19 • TRANSFER BERHASIL</div>
+            <div class="transfer-amount" id="prologue-outflow">-S$1,000</div>
+            <div class="transfer-to" id="prologue-to">Ke: Ibu &amp; Bapak di Kampung</div>
+            <div class="transfer-note" id="prologue-note">"Buat biaya ujian adek &amp; kontrol klinik Bapak"</div>
+            <div class="transfer-divider"></div>
+            <div class="transfer-now-label" id="prologue-now-label">TANGGAL 20 • SISA DOMPET KAMU</div>
+            <div class="transfer-now-val" id="prologue-wallet">—</div>
+            <p class="transfer-sub" id="prologue-sub">11 days till payday. Cook smart under 450W, guard your gut &amp; sanity.</p>
+            <button id="btn-prologue-go" class="btn-hero-start compact">
+              <span>SIAP BERTAHAN</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- STAGE 4B: ROGUELITE "JIMAT ANAK KOS" TRINKET DRAFT (Run 2+ Normal Mode) -->
+        <section id="screen-trinket" class="screen-overlay modal-screen hidden">
+          <div class="modal-card trinket-modal-card">
+            <div class="sheet-handle"></div>
+            <h2 id="trinket-modal-title">Bekal dari Kampung</h2>
+            <p class="modal-sub" id="trinket-modal-sub">Tap 1 Jimat Anak Kos untuk langsung mulai bulan ini</p>
+            <div id="trinket-draft-grid" class="trinket-draft-grid"></div>
+          </div>
+        </section>
+
+        <!-- PAUSE MODAL (Clean 2x2 toggles + 2-tap red confirm on Restart, zero VIP billboard) -->
+        <section id="screen-pause" class="screen-overlay modal-screen hidden">
+          <div class="modal-card">
+            <div class="sheet-handle"></div>
+            <h2 id="pause-title">Istirahat Sebentar</h2>
+            <p class="modal-sub" id="pause-sub">Tarik napas dulu, pejuang gajian.</p>
+            <div class="modal-stats" id="pause-stats"></div>
+            <div class="modal-btns">
+              <button id="btn-resume" class="btn-hero-start compact" type="button">LANJUTKAN</button>
+              <div class="pause-audio-row">
+                <button id="btn-bgm-toggle" class="btn-secondary audio-split-btn" type="button">MUSIK: NYALA</button>
+                <button id="btn-sfx-toggle" class="btn-secondary audio-split-btn" type="button">EFEK: NYALA</button>
+              </div>
+              <div class="pause-audio-row">
+                <button class="btn-secondary santai-toggle" type="button" data-santai-toggle>CHILL MODE: OFF</button>
+                <button class="btn-secondary audio-split-btn" type="button" data-lang-toggle>BAHASA: INDONESIA</button>
+              </div>
+              <button id="btn-pause-recipes" class="btn-secondary" type="button">BUKU RESEP KERAMAT</button>
+              <button id="btn-pause-vip" class="btn-secondary btn-pause-vip-gold" type="button">TOKO ANAK KOS &amp; VIP</button>
+              <button id="btn-restart-pause" class="btn-secondary pause-restart-btn" type="button">ULANG DARI TGL 20</button>
+              <div class="pause-foot-links">
+                <button id="btn-pause-rate" class="btn-ghost is-rate-ghost" type="button">★ Suka? Beri Rating</button>
+                <a id="btn-pause-feedback" href="#masukan" target="_blank" rel="noopener" class="btn-ghost">Masukan / Bug</a>
+                <button id="btn-pause-refresh" class="btn-ghost" type="button">Segarkan Layar</button>
+                <button id="btn-quit-title" class="btn-ghost" type="button">Ke Beranda</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- BUKU RESEP KERAMAT MODAL -->
+        <section id="screen-recipes" class="screen-overlay modal-screen hidden">
+          <div class="modal-card recipe-book-card">
+            <div class="sheet-handle"></div>
+            <div class="modal-header-row">
+              <div>
+                <h2 id="recipes-modal-title">Buku Resep Keramat</h2>
+                <p class="modal-sub" id="recipe-book-sub">Koleksi masakan Magic Com anak kos</p>
+              </div>
+              <button id="btn-close-recipes" class="icon-btn" aria-label="Close"></button>
+            </div>
+            <div id="recipe-filters" class="modal-filter-bar" role="tablist"></div>
+            <div id="recipe-grid" class="recipe-grid"></div>
+          </div>
+        </section>
+
+        <!-- KATALOG UPGRADE KAMAR KOS MODAL -->
+        <section id="screen-upgrades" class="screen-overlay modal-screen hidden">
+          <div class="modal-card recipe-book-card">
+            <div class="sheet-handle"></div>
+            <div class="modal-header-row">
+              <div>
+                <h2 id="upgrades-modal-title">Blk 404 Room Upgrades</h2>
+                <p class="modal-sub" id="upgrade-savings-sub">—</p>
+              </div>
+              <button id="btn-close-upgrades" class="icon-btn" aria-label="Close"></button>
+            </div>
+            <div id="upgrade-filters" class="modal-filter-bar" role="tablist"></div>
+            <div id="upgrade-grid" class="recipe-grid"></div>
+          </div>
+        </section>
+
+        <!-- DAILY MISSIONS & BADGE WALL MODAL -->
+        <section id="screen-missions" class="screen-overlay modal-screen hidden">
+          <div class="modal-card recipe-book-card">
+            <div class="sheet-handle"></div>
+            <div class="modal-header-row">
+              <div>
+                <h2 id="missions-modal-title">Misi &amp; Lencana</h2>
+                <p class="modal-sub" id="missions-sub">3 Misi Harian &amp; 10 Lencana Anak Kos</p>
+              </div>
+              <button id="btn-close-missions" class="icon-btn" aria-label="Close"></button>
+            </div>
+            <div id="mission-filters" class="modal-filter-bar" role="tablist"></div>
+            <div id="missions-body" class="missions-scroll"></div>
+          </div>
+        </section>
+
+        <!-- POST-AD TACTILE THERMAL SLIP ("STRUK BONUS MASUK") MODAL -->
+        <section id="screen-ad-reward" class="screen-overlay modal-screen ad-reward-screen hidden" aria-live="polite">
+          <div class="modal-card ad-receipt-card">
+            <div class="ad-receipt-perf" aria-hidden="true"></div>
+            <div class="ad-receipt-stripe" aria-hidden="true"></div>
+            <div class="ad-receipt-kicker" id="ad-receipt-kicker">STRUK BONUS SPONSOR • AKTIF ✓</div>
+            <div class="ad-receipt-hero">
+              <div class="ad-receipt-sprites" id="ad-receipt-sprites"></div>
+              <div class="ad-receipt-headlines">
+                <h2 id="ad-receipt-title">Bonus Aktif!</h2>
+                <p id="ad-receipt-sub">—</p>
+              </div>
+            </div>
+            <div class="ad-receipt-extra hidden" id="ad-receipt-extra"></div>
+            <div class="ad-receipt-ledger" id="ad-receipt-ledger"></div>
+            <div class="ad-stamp-box" id="ad-stamp-box">
+              <div class="ad-stamp-head">
+                <span id="ad-stamp-title">KARTU CAP SPONSOR</span>
+                <strong id="ad-stamp-status">1/5</strong>
+              </div>
+              <div class="ad-stamp-dots" id="ad-stamp-dots"></div>
+              <div class="ad-stamp-foot" id="ad-stamp-foot">+S$10 Savings on every 5th Chop</div>
+            </div>
+            <button id="btn-ad-vip-upsell" class="ad-vip-micro hidden" type="button"></button>
+            <button id="btn-ad-reward-ok" class="btn-hero-start compact ad-receipt-cta" type="button">
+              <span id="lbl-ad-reward-ok">MANTAP, LANJUT!</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- v1.2.9 POST-RUN STARTER PACK OFFER MODAL (Run 1 & Run 3, Dismissible) -->
+        <section id="screen-starter-offer" class="screen-overlay modal-screen hidden" aria-live="polite">
+          <div class="modal-card starter-offer-card">
+            <div class="sheet-handle"></div>
+            <span class="starter-offer-badge" id="starter-offer-badge">PENAWARAN ANAK BARU • HEMAT 60%</span>
+            <h2 id="starter-offer-title">Paket Anak Baru</h2>
+            <p class="modal-sub" id="starter-offer-sub">Biar bulan depan makin santai tanpa drama bokek!</p>
+            <ul class="starter-offer-list" id="starter-offer-list">
+              <li>🐱 <b>Kucing Oyen + Mahkota Sultan Eksklusif</b> (hanya di paket!)</li>
+              <li>🛵 <b>Langsung Buka Karakter Bayu (Ojol)</b> tanpa syarat Kasta</li>
+              <li>💰 <b>+Rp50.000 Tabungan Kos</b> permanen untuk upgrade kamar</li>
+            </ul>
+            <button id="btn-starter-buy" class="btn-hero-start compact starter-buy-btn" type="button">
+              <span id="lbl-starter-buy">AMBIL PAKET • Rp9.000</span>
+            </button>
+            <button id="btn-starter-shop" class="btn-secondary starter-shop-btn" type="button">
+              Lihat Bebas Iklan VIP (Rp15rb) &amp; Paket Sultan →
+            </button>
+            <button id="btn-starter-later" class="btn-ghost starter-later-btn" type="button">Nanti Dulu</button>
+          </div>
+        </section>
+
+        <!-- VICTORY / GAME OVER DUAL-TAB 1080x1920 RECEIPT & MUTASI SCREEN -->
+        <section id="screen-end" class="screen-overlay end-screen hidden">
+          <div class="end-wrapper">
+            <div class="end-top-header">
+              <div class="end-headline" id="end-headline">GAJIAN TIBA!</div>
+              <div class="end-reward-pill" id="end-reward-pill">—</div>
+            </div>
+            <div class="end-unlock-badge hidden" id="end-unlock-badge"></div>
+            <div class="end-goal" id="end-goal"></div>
+            <div class="end-coach-tip hidden" id="end-coach-tip"></div>
+            <div class="receipt-tabs" id="receipt-tabs" role="tablist">
+              <button class="receipt-tab active" data-receipt-tab="struk" type="button" id="tab-btn-struk">
+                Struk Kosmart
+              </button>
+              <button class="receipt-tab" data-receipt-tab="mutasi" type="button" id="tab-btn-mutasi">
+                PayNow Survivor Ledger
+              </button>
+            </div>
+            <div class="receipt-frame" id="receipt-frame">
+              <div class="printer-slot-lip" aria-hidden="true"></div>
+              <canvas id="receipt-canvas" width="540" height="960"></canvas>
+            </div>
+            <div class="end-actions" id="end-actions">
+              <div class="end-ad-row hidden" id="end-ad-row">
+                <button id="btn-revive-transfer" class="btn-hero-start btn-hero-resume compact end-btn diegetic-coupon hidden" type="button">
+                  <b>SELAMATKAN RUN</b><small><span></span></small>
+                </button>
+                <button id="btn-double-reward" class="btn-secondary gold-pulse-btn end-btn diegetic-coupon hidden" type="button">
+                  <b>2× TABUNGAN</b><small id="double-reward-label"></small>
+                </button>
+              </div>
+              <button id="btn-play-again" class="btn-hero-start compact end-btn" type="button">
+                <b id="play-again-main">PLAY AGAIN</b><small id="play-again-sub">Start a fresh run from the 20th</small>
+              </button>
+              <div class="end-actions-row">
+                <button id="btn-download-struk" class="btn-secondary" type="button">Share Slip</button>
+                <button id="btn-end-upgrades" class="btn-secondary emerald-btn" type="button">
+                  <span id="end-upgrade-label">Room Upgrades</span>
+                </button>
+              </div>
+              <div class="end-community-row" id="end-community-row">
+                <button id="btn-end-rate" class="end-comm-link is-rate" type="button">★ Suka? Beri Rating</button>
+                <a id="btn-end-feedback" href="#masukan" target="_blank" rel="noopener" class="end-comm-link">Usul Resep / Bug</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <script>
+      (function () {
+        window.__ttBootOk = false;
+        window.__ttBootErr = '';
+        window.addEventListener('error', function (ev) {
+          if (!window.__ttBootOk && !window.__ttBootErr) {
+            window.__ttBootErr = (ev && (ev.message || (ev.error && ev.error.message))) || 'Script error';
+          }
+        });
+        window.setTimeout(function () {
+          if (window.__ttBootOk) return;
+          var root = document.getElementById('game-shell') || document.body;
+          if (!root || document.getElementById('tt-boot-fallback')) return;
+          var isSg = document.documentElement.getAttribute('data-edition') === 'sg' || document.documentElement.lang === 'en-SG';
+          var box = document.createElement('div');
+          box.id = 'tt-boot-fallback';
+          box.setAttribute('style', 'position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;background:#1D1A2E;color:#2B1B1E;font-family:system-ui,-apple-system,sans-serif;');
+          var card = document.createElement('div');
+          card.setAttribute('style', 'max-width:340px;width:100%;background:#FFFAF0;border:2.5px solid #2B1B1E;border-radius:20px;padding:22px 20px;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,0.35);');
+          var h = document.createElement('h2');
+          h.setAttribute('style', 'margin:0 0 8px;font-size:18px;font-weight:900;color:#2B1B1E;');
+          h.textContent = isSg ? 'Display Needs a Quick Reload' : 'Layar Perlu Dimuat Ulang';
+          var p = document.createElement('p');
+          p.setAttribute('style', 'margin:0 0 16px;font-size:13px;line-height:1.45;color:#5C463E;font-weight:600;');
+          p.textContent = isSg
+            ? 'Tap Reload below. If this keeps happening, update Android System WebView on Google Play.'
+            : 'Tap Muat Ulang di bawah. Jika masih terjadi, perbarui Android System WebView di Google Play.';
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('style', 'width:100%;padding:12px 16px;border-radius:14px;border:2.5px solid #2B1B1E;background:#F07E42;color:#FFFFFF;font-size:14px;font-weight:900;cursor:pointer;');
+          btn.textContent = isSg ? 'RELOAD GAME' : 'MUAT ULANG';
+          btn.onclick = function () { window.location.reload(); };
+          card.appendChild(h);
+          card.appendChild(p);
+          card.appendChild(btn);
+          box.appendChild(card);
+          root.appendChild(box);
+        }, 5000);
+      })();
+    </script>
+  </body>
+</html>

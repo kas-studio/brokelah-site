@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en-SG" data-theme="day" data-edition="sg">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Broke Lah!: Heartland Sim – Survive 11 Days on S$100 (iOS, Android &amp; Web)</title>
+    <meta
+      name="description"
+      content="Salary gone in 4 seconds. Pack the 5x4 HDB fridge, cook 36 Multi-Pot dishes under 450W, and dodge Auntie Helen. 100% offline Singapore survival game by KAS Studio."
+    />
+    <meta
+      name="keywords"
+      content="broke lah, broke lah heartland sim, singapore survival game, hdb cooking game, singlish mobile game, offline mrt game, kas studio"
+    />
+    <meta name="author" content="KAS Studio" />
+    <meta name="publisher" content="KAS Studio" />
+    <meta name="application-name" content="Broke Lah!" />
+    <meta name="apple-mobile-web-app-title" content="Broke Lah!" />
+    <meta name="theme-color" content="#10242A" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+
+    <link rel="canonical" href="https://brokelah.com/" />
+    <link rel="alternate" hreflang="en-SG" href="https://brokelah.com/" />
+    <link rel="alternate" hreflang="en" href="https://brokelah.com/" />
+    <link rel="alternate" hreflang="x-default" href="https://brokelah.com/" />
+    <link rel="alternate" type="text/markdown" href="https://brokelah.com/llms.txt" title="Broke Lah! Summary" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="/assets/favicon.png" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/styles.css" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://brokelah.com/" />
+    <meta property="og:locale" content="en_SG" />
+    <meta property="og:site_name" content="Broke Lah!" />
+    <meta property="og:title" content="Broke Lah!: Heartland Sim – Survive 11 Days on S$100!" />
+    <meta property="og:description" content="Pack the HDB fridge, cook 36 Multi-Pot dishes under 450W, and hide from Auntie Helen. Play free in browser or join iOS/Android beta." />
+    <meta property="og:image" content="https://brokelah.com/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Broke Lah!: Heartland Sim" />
+    <meta name="twitter:description" content="Salary gone in 4 seconds. Survive 11 days on S$100 in Blk 404 — 100% offline." />
+    <meta name="twitter:image" content="https://brokelah.com/og-image.png" />
+
+    <script defer src="https://admin.kasstudio.id/beacon.js" data-brand="broke-lah"></script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://kasstudio.id/#organization",
+            "name": "KAS Studio",
+            "url": "https://kasstudio.id/",
+            "logo": { "@type": "ImageObject", "url": "https://brokelah.com/assets/kas-studio-logo.svg" },
+            "email": "brokelah@kasstudio.id",
+            "address": { "@type": "PostalAddress", "addressLocality": "South Jakarta", "addressRegion": "DKI Jakarta", "addressCountry": "ID" }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://brokelah.com/#website",
+            "url": "https://brokelah.com/",
+            "name": "Broke Lah!: Heartland Sim",
+            "inLanguage": "en-SG",
+            "publisher": { "@id": "https://kasstudio.id/#organization" }
+          },
+          {
+            "@type": ["VideoGame", "MobileApplication"],
+            "@id": "https://brokelah.com/#game",
+            "name": "Broke Lah!: Heartland Sim",
+            "url": "https://brokelah.com/",
+            "image": "https://brokelah.com/og-image.png",
+            "description": "Offline Singapore heartland survival and 450W Multi-Pot cooking game by KAS Studio.",
+            "inLanguage": ["en-SG", "en-GB"],
+            "applicationCategory": "GameApplication",
+            "gamePlatform": ["iOS", "iPadOS", "Android", "Web"],
+            "softwareVersion": "1.2.14",
+            "publisher": { "@id": "https://kasstudio.id/#organization" },
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "SGD" }
+          }
+        ]
+      }
+    </script>
+  </head>
+
+  <body>
+    <div id="auntie-toast" class="auntie-toast hidden" role="status" aria-live="polite">
+      <span id="auntie-toast-badge" class="auntie-toast-badge">AH</span>
+      <span id="auntie-toast-text">Lights off! Auntie Helen thinks you sleeping lah.</span>
+    </div>
+
+    <header class="site-header">
+      <div class="container header-bar">
+        <a class="brand-link" href="#top" aria-label="Broke Lah! Home">
+          <img class="brand-icon" src="/assets/app-icon.png" alt="Broke Lah!" width="40" height="40" />
+          <span class="brand-meta">
+            <span class="brand-name">BROKE LAH!</span>
+            <span class="brand-sub">Blk 404 • Singapore</span>
+          </span>
+        </a>
+
+        <nav class="header-nav" aria-label="Primary navigation">
+          <a href="#screens">Gameplay</a>
+          <a href="#cook-toy">450W Pot</a>
+          <a href="#tenants">Roommates</a>
+          <a href="#community">Community</a>
+          <a href="#playtest">Join Beta</a>
+          <a href="/guide.html">36 Recipes</a>
+        </nav>
+
+        <div class="header-controls">
+          <button id="btn-voice-mode" class="ctrl-pill" type="button" aria-pressed="false" title="Switch Singlish or SG English">
+            SG: Singlish
+          </button>
+          <button id="btn-light-switch" class="ctrl-pill" type="button" aria-pressed="false" title="Flip Room Light (-45W in Multi-Pot!)">
+            <span class="switch-dot" aria-hidden="true"></span>
+            <span id="light-switch-label">Light ON</span>
+          </button>
+          <a class="header-play-btn" href="/play/">Play Demo →</a>
+          <button id="btn-mobile-nav" class="mobile-nav-btn" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+        </div>
+      </div>
+
+      <div id="mobile-nav-drawer" class="mobile-nav-drawer" hidden>
+        <a href="/play/">Play Free Web Demo →</a>
+        <a href="#playtest">Join iOS / Android Beta</a>
+        <a href="#screens">See Gameplay</a>
+        <a href="#cook-toy">Try 450W Multi-Pot</a>
+        <a href="#tenants">Roommates &amp; Voices</a>
+        <a href="#community">Community Ideas</a>
+        <a href="/guide.html">36 Recipes Guide</a>
+        <a href="/press.html">Press Kit</a>
+      </div>
+    </header>
+
+    <div class="daily-strip" role="region" aria-label="Today's Singapore Daily Sprint">
+      <div class="container daily-strip-inner">
+        <span>Today’s SGT Sprint:</span>
+        <span id="daily-sprint-code" class="daily-code-pill">#BLH-TODAY</span>
+        <a class="daily-strip-link" href="/play/?edition=sg&amp;daily=1">Play Now →</a>
+      </div>
+    </div>
+
+    <main id="top">
+      <!-- HERO: CINEMATIC LOOPING TRAILER + PUNCHY SINGAPORE HOOK -->
+      <section class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="hero-top-row">
+              <span class="kicker-pill" style="margin-bottom:0;white-space:nowrap">BLK 404 • iOS &amp; ANDROID</span>
+              <span style="font-size:13px;font-weight:800;color:var(--muted)">100% Offline • Zero Forced Ads</span>
+            </div>
+
+            <h1 class="hero-title">
+              <span data-sg="Salary gone in 4 seconds." data-en="Payday gone in 4 seconds.">Salary gone in 4 seconds.</span><br />
+              <span class="hl-jade" data-sg="Survive 11 days on" data-en="Stretch your last">Survive 11 days on</span>
+              <span class="hl-gold">S$100</span><span data-sg=" lah." data-en="."> lah.</span>
+            </h1>
+
+            <p class="hero-lead" data-sg="Pack the 5x4 HDB fridge around Bryan’s meal-prep tubs, cook 36 dishes under 450W, and hide from Auntie Helen’s corridor patrol." data-en="Pack the shared HDB fridge, cook 36 Multi-Pot dishes under 450W, and reach the 1st completely debt-free.">
+              Pack the 5x4 HDB fridge around Bryan’s meal-prep tubs, cook 36 dishes under 450W, and hide from Auntie Helen’s corridor patrol.
+            </p>
+
+            <div class="hero-cta-stack">
+              <a class="btn-primary" href="/play/">
+                <span data-sg="Play Free Web Demo →" data-en="Play Browser Demo →">Play Free Web Demo →</span>
+              </a>
+              <button class="store-pill-btn" type="button" data-open-beta="ios_testflight">
+                <span>
+                  <small>Early Access • Apple ID</small>
+                  <strong>iOS TestFlight</strong>
+                </span>
+              </button>
+              <button class="store-pill-btn" type="button" data-open-beta="android_play">
+                <span>
+                  <small>Closed Testing • Gmail</small>
+                  <strong>Android Play</strong>
+                </span>
+              </button>
+            </div>
+
+            <div class="trust-chips">
+              <button
+                class="trust-chip voice-chip"
+                type="button"
+                data-voice-clip="player_day20.m4a"
+                data-voice-badge="VO"
+                data-voice-line="Playing Day 20 Singapore voice clip..."
+              >
+                ▶ Hear Game Voice
+              </button>
+              <a class="trust-chip" href="#cook-toy">Try 450W Pot ↓</a>
+              <a class="trust-chip" href="#community">Pitch a Dish ↓</a>
+            </div>
+
+            <div class="hero-quick-beta">
+              <span>Pre-launch closed beta seats open now:</span>
+              <a href="#playtest">Claim your Blk 404 pass ↓</a>
+            </div>
+          </div>
+
+          <!-- MOVING LOOPING GAMEPLAY TRAILER STAGE + TACTILE BLK 404 STICKERS -->
+          <div class="hero-visual">
+            <div class="trailer-stage">
+              <div class="trailer-glow" aria-hidden="true"></div>
+
+              <img
+                class="sticker-potty"
+                src="/assets/potty-lah-3d-512.png"
+                alt=""
+                aria-hidden="true"
+                width="96"
+                height="96"
+              />
+
+              <div class="sticker-tag sticker-yellow" aria-hidden="true">
+                <small>FAIRVALUE 24H</small>
+                YELLOW TAG -30%
+              </div>
+
+              <div class="sticker-tag sticker-simplygo" aria-hidden="true">
+                <small>SIMPLYGO MRT</small>
+                S$5/DAY LOCKED
+              </div>
+
+              <div class="trailer-card">
+                <div class="trailer-video-wrap">
+                  <video
+                    id="hero-trailer-video"
+                    autoplay
+                    loop
+                    muted
+                    playsinline
+                    preload="metadata"
+                    poster="/assets/screens/trailer-poster.jpg"
+                    aria-label="Broke Lah! 30-second Singapore gameplay trailer"
+                  >
+                    <source src="/assets/brokelah-trailer-9x16.mp4" type="video/mp4" />
+                  </video>
+                </div>
+                <div class="trailer-bar">
+                  <span class="trailer-live-pill">
+                    <span class="trailer-live-dot" aria-hidden="true"></span>
+                    30s Gameplay
+                  </span>
+                  <button
+                    id="btn-trailer-sound"
+                    class="trailer-sound-btn"
+                    type="button"
+                    aria-pressed="false"
+                    title="Toggle gameplay trailer audio"
+                  >
+                    🔇 Tap for Voice
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <a class="trailer-foot-link" href="/play/?from_ad=450w">
+              <span>▶ Play Full Demo Right Now (+S$5)</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ASYMMETRIC MAGAZINE BENTO GAMEPLAY SHOWCASE -->
+      <section id="screens" class="bento-section" aria-label="Inside Blk 404 gameplay">
+        <div class="container">
+          <div class="bento-grid">
+            <a class="bento-card bento-tall" href="/play/">
+              <div class="bento-tall-head">
+                <div>
+                  <h3>5×4 Fridge &amp; 450W Multi-Pot</h3>
+                  <p>Pack around Bryan’s tubs. Cook 36 dishes without tripping Auntie Helen’s breaker.</p>
+                </div>
+                <span class="pass-stamp">36 DISHES</span>
+              </div>
+              <div class="bento-tall-img">
+                <img
+                  src="/assets/screens/screen-kitchen.jpg"
+                  alt="Blk 404 5x4 Shared Fridge and 450W Multi-Pot Kitchen"
+                  width="540"
+                  height="720"
+                  loading="lazy"
+                />
+              </div>
+            </a>
+
+            <div class="bento-card bento-giro">
+              <div>
+                <span class="kicker-pill gold" style="margin-bottom:8px">DAY 20 • 09:02 SGT</span>
+                <h3 style="margin:0;font-size:21px;font-weight:950;line-height:1.15">GIRO Sweeps in 4 Seconds</h3>
+                <ul class="giro-ledger">
+                  <li><span>Gross Salary</span><strong class="pos">+S$3,500</strong></li>
+                  <li><span>Employee CPF (20%)</span><strong class="neg">-S$700</strong></li>
+                  <li><span>Blk 404 Room B Rent</span><strong class="neg">-S$1,100</strong></li>
+                  <li><span>SP Sub-Meter &amp; Bills</span><strong class="neg">-S$600</strong></li>
+                  <li><span>PayNow to Mum</span><strong class="neg">-S$1,000</strong></li>
+                  <li><span>Left for 11 Days</span><strong class="pos">S$100.00</strong></li>
+                </ul>
+              </div>
+              <a class="bento-giro-thumb" href="/play/" aria-label="Play Day 20 GIRO opening">
+                <img
+                  src="/assets/screens/screen-giro.jpg"
+                  alt="Day 20 DigiBank SG GIRO Salary Deduction"
+                  width="240"
+                  height="380"
+                  loading="lazy"
+                />
+              </a>
+            </div>
+
+            <div class="bento-sub-pair">
+              <a class="bento-card bento-mini" href="/play/">
+                <div class="bento-mini-head">
+                  <h3>18:15 MRT Exit</h3>
+                  <span class="shot-badge">SIMPLYGO</span>
+                </div>
+                <div class="bento-mini-img pos-mid">
+                  <img
+                    src="/assets/screens/screen-mrt.jpg"
+                    alt="18:15 MRT Exit Temptation"
+                    width="320"
+                    height="280"
+                    loading="lazy"
+                  />
+                </div>
+              </a>
+
+              <a class="bento-card bento-mini" href="/play/">
+                <div class="bento-mini-head">
+                  <h3>PCN E-Bike Gig</h3>
+                  <span class="shot-badge">WEEKEND</span>
+                </div>
+                <div class="bento-mini-img">
+                  <img
+                    src="/assets/screens/screen-hustle.jpg"
+                    alt="Weekend PCN E-Bike Side-Hustle"
+                    width="320"
+                    height="280"
+                    loading="lazy"
+                  />
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE 450W MULTI-POT SANDBOX (FULL-BLEED DARK NIGHT KITCHEN BAND) -->
+      <section id="cook-toy" class="section-pad night-band">
+        <div class="container">
+          <div class="section-head" style="margin-bottom:28px">
+            <h2>Try Potty Lah (450W Cap)</h2>
+            <p>Tap 1–3 groceries. Flick the fan or header Room Light OFF before you trip the breaker.</p>
+          </div>
+
+          <div class="toy-grid">
+            <div class="toy-panel">
+              <div class="toy-panel-head">
+                <span class="toy-panel-title">Shared Fridge (Pick 1–3)</span>
+                <button id="toy-clear-btn" class="mini-ghost-btn" type="button">Clear</button>
+              </div>
+              <div id="toy-ing-grid" class="ing-grid"></div>
+              <div class="appliance-bar">
+                <button id="toy-fan-btn" class="appliance-toggle is-on" type="button" aria-pressed="true">
+                  <span>Standing Fan</span><strong>ON (+65W)</strong>
+                </button>
+                <button id="toy-light-indicator" class="appliance-toggle is-on" type="button">
+                  <span>Room Light</span><strong>ON (+45W)</strong>
+                </button>
+              </div>
+            </div>
+
+            <div id="toy-pot-panel" class="toy-panel">
+              <div class="toy-panel-head">
+                <span class="toy-panel-title">SP Sub-Meter</span>
+                <span id="toy-watt-pill" class="watt-pill ok">400 / 450W</span>
+              </div>
+
+              <div class="pot-visual-row">
+                <div class="meter-box">
+                  <svg viewBox="0 0 150 84" width="144" height="80" aria-hidden="true">
+                    <path d="M 16 68 A 59 59 0 0 1 134 68" fill="none" stroke="#1E3B44" stroke-width="12" stroke-linecap="round" />
+                    <path d="M 16 68 A 59 59 0 0 1 92 14" fill="none" stroke="#14B8A6" stroke-width="12" stroke-linecap="round" />
+                    <path d="M 92 14 A 59 59 0 0 1 122 36" fill="none" stroke="#FACC15" stroke-width="12" />
+                    <path d="M 122 36 A 59 59 0 0 1 134 68" fill="none" stroke="#E11D48" stroke-width="12" stroke-linecap="round" />
+                    <g id="toy-needle" transform="rotate(10 75 68)">
+                      <line x1="75" y1="68" x2="75" y2="20" stroke="#FFFDF8" stroke-width="3.2" stroke-linecap="round" />
+                      <circle cx="75" cy="68" r="6" fill="#FACC15" stroke="#10242A" stroke-width="2" />
+                    </g>
+                  </svg>
+                  <small>450W Max</small>
+                </div>
+
+                <div class="pot-canvas-box">
+                  <canvas id="toy-pot-canvas" width="220" height="168" aria-label="Potty Lah Multi-Pot"></canvas>
+                </div>
+              </div>
+
+              <div id="toy-pot-slots" class="pot-slots"></div>
+
+              <div id="toy-result-box" class="recipe-result-box">
+                <div id="toy-recipe-name" class="recipe-result-title">Pick 1–3 Groceries</div>
+                <div id="toy-recipe-desc" class="recipe-result-sub">Try Rice + Maggi + Eggs!</div>
+                <div id="toy-recipe-stats" class="recipe-stats-row"></div>
+              </div>
+
+              <button id="toy-cook-btn" class="btn-primary btn-full" type="button">COOK NOW</button>
+
+              <div class="toy-footer-row">
+                <span id="toy-discovery-count" class="discovery-pill">0 / 15 Discovered</span>
+                <a class="btn-ghost btn-sm" href="/guide.html">All 36 Recipes →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ROOMMATES + LIVE VOICE AUDITION -->
+      <section id="tenants" class="section-pad">
+        <div class="container">
+          <div class="section-head" style="margin-bottom:28px">
+            <h2>4 Blk 404 Roommates</h2>
+            <p>All unlockable free. Tap to hear their real in-game voices.</p>
+          </div>
+
+          <div class="cast-grid">
+            <article class="cast-card">
+              <div class="cast-top">
+                <img class="cast-avatar" src="/assets/portrait-ryan.png" alt="Ryan" width="72" height="72" />
+                <div>
+                  <h3 class="cast-name">Ryan</h3>
+                  <span class="cast-role">CBD Exec</span>
+                </div>
+              </div>
+              <span class="cast-rule-pill">S$100 • S$5 SimplyGo</span>
+              <button class="voice-play-btn" type="button" data-voice-clip="raka_react_01.m4a" data-voice-badge="RYAN" data-voice-line="Ryan: Playing voice clip...">
+                ▶ Hear Ryan
+              </button>
+            </article>
+
+            <article class="cast-card">
+              <div class="cast-top">
+                <img class="cast-avatar" src="/assets/portrait-priya.png" alt="Priya" width="72" height="72" />
+                <div>
+                  <h3 class="cast-name">Priya</h3>
+                  <span class="cast-role">Uni Scholar</span>
+                </div>
+              </div>
+              <span class="cast-rule-pill">S$55 • Walks (S$0 MRT)</span>
+              <button class="voice-play-btn" type="button" data-voice-clip="dinda_day20.m4a" data-voice-badge="PRIYA" data-voice-line="Priya: Playing voice clip...">
+                ▶ Hear Priya
+              </button>
+            </article>
+
+            <article class="cast-card">
+              <div class="cast-top">
+                <img class="cast-avatar" src="/assets/portrait-hafiz.png" alt="Hafiz" width="72" height="72" />
+                <div>
+                  <h3 class="cast-name">Hafiz</h3>
+                  <span class="cast-role">E-Bike Rider</span>
+                </div>
+              </div>
+              <span class="cast-rule-pill">S$60 • +S$5 Lunch Quest</span>
+              <button class="voice-play-btn" type="button" data-voice-clip="bayu_day20.m4a" data-voice-badge="HAFIZ" data-voice-line="Hafiz: Playing voice clip...">
+                ▶ Hear Hafiz
+              </button>
+            </article>
+
+            <article class="cast-card">
+              <div class="cast-top">
+                <img class="cast-avatar" src="/assets/portrait-chloe.png" alt="Chloe" width="72" height="72" />
+                <div>
+                  <h3 class="cast-name">Chloe</h3>
+                  <span class="cast-role">Orchard Retail</span>
+                </div>
+              </div>
+              <span class="cast-rule-pill">S$80 • +S$20 on Day 25</span>
+              <button class="voice-play-btn" type="button" data-voice-clip="sari_day20.m4a" data-voice-badge="CHLOE" data-voice-line="Chloe: Playing voice clip...">
+                ▶ Hear Chloe
+              </button>
+            </article>
+          </div>
+
+          <div class="cameo-bar">
+            <strong style="font-size:15px">Also Voiced in Blk 404:</strong>
+            <div class="cameo-actions">
+              <button class="btn-ghost btn-sm" type="button" data-voice-clip="ibukos_patrol_01.m4a" data-voice-badge="HELEN" data-voice-line="Auntie Helen: Corridor aircon check!">▶ Auntie Helen</button>
+              <button class="btn-ghost btn-sm" type="button" data-voice-clip="udin_market_01.m4a" data-voice-badge="LIM" data-voice-line="Uncle Lim #01-18: Fresh Chye Sim!">▶ Uncle Lim #01-18</button>
+              <button class="btn-ghost btn-sm" type="button" data-voice-clip="ibu_vn_01.m4a" data-voice-badge="MUM" data-voice-line="Mum’s WhatsApp voice note">▶ Mum’s Voice Note</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAIRVALUE RECEIPT STUDIO -->
+      <section id="receipt" class="section-pad alt-surface">
+        <div class="container">
+          <div class="section-head" style="margin-bottom:28px">
+            <h2>Print Your Survival Slip</h2>
+            <p>Every run ends with a shareable FairValue Blk 404 receipt.</p>
+          </div>
+
+          <div class="receipt-grid">
+            <div class="receipt-controls">
+              <div class="field-group">
+                <label for="receipt-player-name">Your Name</label>
+                <input id="receipt-player-name" class="text-input" type="text" maxlength="20" value="RYAN • BLK 404" />
+              </div>
+
+              <div class="field-group">
+                <label for="receipt-char-select">Roommate</label>
+                <select id="receipt-char-select" class="select-input">
+                  <option value="RYAN (CBD EXEC)">Ryan — CBD Exec</option>
+                  <option value="PRIYA (UNI SCHOLAR)">Priya — Uni Scholar</option>
+                  <option value="HAFIZ (E-BIKE RIDER)">Hafiz — E-Bike Rider</option>
+                  <option value="CHLOE (ORCHARD RETAIL)">Chloe — Orchard Retail</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label>Ending</label>
+                <div class="mode-pills">
+                  <button class="mode-pill is-active" type="button" data-receipt-mode="win" aria-pressed="true">Survived</button>
+                  <button class="mode-pill" type="button" data-receipt-mode="trip" aria-pressed="false">450W Trip</button>
+                  <button class="mode-pill" type="button" data-receipt-mode="broke" aria-pressed="false">Broke</button>
+                </div>
+              </div>
+
+              <div class="receipt-actions">
+                <button id="btn-download-receipt" class="btn-jade" type="button">Save PNG</button>
+                <button id="btn-copy-receipt" class="btn-ghost" type="button">Copy Challenge</button>
+                <a class="btn-primary" href="/play/?edition=sg&amp;daily=1">Play Real Run →</a>
+              </div>
+            </div>
+
+            <div class="receipt-stage">
+              <canvas id="demo-receipt-canvas" width="380" height="540" aria-label="FairValue Survival Receipt"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HONEST DEVELOPER ROADMAP + REAL PLAYER PITCHES -->
+      <section id="community" class="section-pad">
+        <div class="container">
+          <div class="section-head" style="margin-bottom:28px">
+            <h2>Dev Roadmap &amp; Player Pitches</h2>
+            <p>Straight from KAS Studio. Pitch a Singapore dish or Blk 404 moment — real player picks ship in v1.3.</p>
+          </div>
+
+          <div class="lead-split">
+            <div>
+              <div class="community-toolbar">
+                <div class="filter-pills" role="tablist" aria-label="Filter roadmap notes">
+                  <button class="filter-pill is-active" type="button" role="tab" aria-selected="true" data-cat="all">All Dev Notes</button>
+                  <button class="filter-pill" type="button" role="tab" aria-selected="false" data-cat="recipe">Recipes</button>
+                  <button class="filter-pill" type="button" role="tab" aria-selected="false" data-cat="event">MRT &amp; Night</button>
+                  <button class="filter-pill" type="button" role="tab" aria-selected="false" data-cat="upgrade">Room</button>
+                </div>
+              </div>
+              <div id="community-ideas-grid" class="community-grid community-grid-2" aria-live="polite"></div>
+            </div>
+
+            <div class="lead-card">
+              <h3>Pitch a Dish or Blk 404 Event</h3>
+              <p class="sub">No fake votes here — every pitch goes directly to KAS Studio Desk, and selected ideas get credited in v1.3.</p>
+              <form id="inline-idea-form">
+                <div class="field-group">
+                  <label for="in-idea-name">Your Name / Handle</label>
+                  <input id="in-idea-name" class="text-input" type="text" required placeholder="Your name or social handle" />
+                </div>
+                <div class="field-group">
+                  <label for="in-idea-email">Email (for credit &amp; early beta invite)</label>
+                  <input id="in-idea-email" class="text-input" type="email" required placeholder="you@example.com" />
+                </div>
+                <div class="field-group">
+                  <label for="in-idea-msg">Your Recipe, Event, or Room Idea</label>
+                  <textarea id="in-idea-msg" class="text-input" rows="3" required placeholder="e.g. Yellow-tag bread + Milo steamed mug cake..."></textarea>
+                </div>
+                <label class="consent-row">
+                  <input id="in-idea-consent" type="checkbox" required />
+                  <span>I agree to KAS Studio reviewing this under our <a href="/privacy.html" style="text-decoration:underline">Privacy Policy</a>.</span>
+                </label>
+                <button type="submit" class="btn-primary btn-full" style="margin-top:6px">Send Pitch to KAS Studio →</button>
+                <div id="in-idea-status" class="modal-status hidden"></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CLEAR PRE-LAUNCH IOS & ANDROID BETA + DEMO LEAD HUB -->
+      <section id="playtest" class="section-pad alt-surface">
+        <div class="container">
+          <div class="section-head" style="margin-bottom:28px">
+            <h2>Get Early Access Before Store Launch</h2>
+            <p>Play in your browser right now, or grab an iOS TestFlight / Android Closed Beta invite below.</p>
+          </div>
+
+          <div class="lead-split">
+            <div class="lead-card pass-card">
+              <div class="pass-header">
+                <h3>Blk 404 Early Access Pass</h3>
+                <span class="pass-stamp">iOS &amp; ANDROID</span>
+              </div>
+              <div class="pass-body">
+                <p class="sub">Personal TestFlight &amp; Android beta invites — sent directly from <strong>brokelah@kasstudio.id</strong>.</p>
+
+                <form id="inline-beta-form">
+                  <div class="field-group">
+                    <label>Pick Your Platform</label>
+                    <div class="platform-pills" role="radiogroup" aria-label="Beta platform">
+                      <button type="button" class="platform-pill is-active" data-inline-platform="ios_testflight" aria-pressed="true">iOS TestFlight</button>
+                      <button type="button" class="platform-pill" data-inline-platform="android_play" aria-pressed="false">Android Play</button>
+                      <button type="button" class="platform-pill" data-inline-platform="both" aria-pressed="false">Both</button>
+                    </div>
+                  </div>
+
+                  <div class="field-row-2">
+                    <div class="field-group">
+                      <label for="in-beta-name">Your Name</label>
+                      <input id="in-beta-name" class="text-input" type="text" required placeholder="Ryan Tan" />
+                    </div>
+                    <div class="field-group">
+                      <label for="in-beta-email">Contact Email</label>
+                      <input id="in-beta-email" class="text-input" type="email" required placeholder="you@example.com" />
+                    </div>
+                  </div>
+
+                  <div class="field-row-2">
+                    <div class="field-group">
+                      <label id="in-beta-store-label" for="in-beta-store">Apple ID Email (for TestFlight)</label>
+                      <input id="in-beta-store" class="text-input" type="email" required placeholder="apple-id@example.com" />
+                    </div>
+                    <div class="field-group">
+                      <label for="in-beta-device">Device (Optional)</label>
+                      <input id="in-beta-device" class="text-input" type="text" placeholder="iPhone 15 / Galaxy S24" />
+                    </div>
+                  </div>
+
+                  <label class="consent-row">
+                    <input id="in-beta-privacy" type="checkbox" required />
+                    <span>Agree to KAS Studio seat activation under Singapore PDPA 2012 &amp; UU PDP (<a href="/privacy.html" style="text-decoration:underline">Privacy Policy</a>).</span>
+                  </label>
+                  <label class="consent-row">
+                    <input id="in-beta-marketing" type="checkbox" />
+                    <span>Optional: Notify me on full App Store &amp; Google Play launch (unchecked by default).</span>
+                  </label>
+
+                  <button type="submit" class="btn-jade btn-full" style="margin-top:8px">Claim Closed Beta Seat →</button>
+                  <div id="in-beta-status" class="modal-status hidden"></div>
+                </form>
+              </div>
+            </div>
+
+            <div class="lead-card" style="display:flex;flex-direction:column;gap:14px">
+              <img src="/assets/screens/screen-receipt.jpg" alt="Broke Lah! Payday Survivor Screen" style="width:100%;max-height:300px;object-fit:cover;object-position:top center;border-radius:16px;border:2px solid var(--border)" />
+              <h3 style="margin-bottom:2px">Don’t Want to Wait? Play Now.</h3>
+              <p class="sub" style="margin-bottom:4px">Full Day 20–30 Singapore edition runs right in your browser — zero install, +S$5 starter savings.</p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <a class="btn-primary" href="/play/?from_ad=450w" style="flex:1">Play Browser Demo (+S$5) →</a>
+                <a class="btn-ghost" href="/play/?edition=sg&amp;daily=1">Today’s Sprint</a>
+              </div>
+              <div style="font-size:12.5px;color:var(--muted);font-weight:700">
+                Press, creators, or SG campus partnerships? <a href="/contact.html" style="color:var(--jade);text-decoration:underline">Message KAS Studio Desk →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <img src="/assets/kas-studio-logo-white.svg" alt="KAS Studio" width="128" height="30" />
+            <p>Independent game studio in South Jakarta, Indonesia — offline-first worlds with zero forced pop-up ads.</p>
+          </div>
+
+          <div class="footer-col">
+            <h4>Play</h4>
+            <ul>
+              <li><a href="/play/">Instant Web Demo</a></li>
+              <li><a href="/play/?edition=sg&amp;daily=1">Today’s #BLH Sprint</a></li>
+              <li><a href="#playtest">iOS &amp; Android Beta</a></li>
+              <li><a href="/guide.html">36 Multi-Pot Recipes</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Studio</h4>
+            <ul>
+              <li><a href="/about.html">About</a></li>
+              <li><a href="/press.html">Press &amp; Creator Kit</a></li>
+              <li><a href="https://kasstudio.id/" target="_blank" rel="noopener">KAS Studio</a></li>
+              <li><a href="https://tanggaltua.id/" target="_blank" rel="noopener">Tanggal Tua (ID)</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Help &amp; Legal</h4>
+            <ul>
+              <li><a href="/support.html">Support</a></li>
+              <li><a href="/contact.html">Contact</a></li>
+              <li><a href="/privacy.html">Privacy (PDPA / UU PDP)</a></li>
+              <li><a href="mailto:brokelah@kasstudio.id">brokelah@kasstudio.id</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 KAS Studio (South Jakarta, Indonesia). Broke Lah!: Heartland Sim.</span>
+          <span>PDPA 2012 &amp; UU PDP compliant • privacy@kasstudio.id</span>
+        </div>
+      </div>
+    </footer>
+
+    <div id="site-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-card">
+        <button id="modal-close" class="modal-close-btn" type="button" aria-label="Close">×</button>
+        <span id="modal-kicker" class="kicker-pill" style="margin-bottom:4px">EARLY ACCESS</span>
+        <h3 id="modal-title">Join Broke Lah! Beta</h3>
+        <p id="modal-desc"></p>
+        <div id="modal-slot"></div>
+      </div>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

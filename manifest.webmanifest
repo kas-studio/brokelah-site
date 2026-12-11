@@ -1,0 +1,13 @@
+{
+  "name": "Broke Lah!: Heartland Sim",
+  "short_name": "Broke Lah!",
+  "description": "100% offline Singapore heartland survival & 450W Multi-Pot cooking game by KAS Studio.",
+  "start_url": "/play/",
+  "display": "standalone",
+  "background_color": "#10242A",
+  "theme_color": "#10242A",
+  "icons": [
+    { "src": "/assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/assets/app-icon.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

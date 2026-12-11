@@ -1,0 +1,26 @@
+# Broke Lah!: Heartland Sim — Complete Reference
+
+**Broke Lah!: Heartland Sim** (`id.kasstudio.brokelah`, SKU `KAS-17`) is an offline-first Singapore heartland survival, spatial fridge-packing, and 450W Multi-Pot cooking simulation game developed and published by **KAS Studio** (South Jakarta, Indonesia).
+
+## Premise
+Payday GIRO vanishes in 4 seconds after 20% CPF, HDB Blk 404 Common Room B rent, SP sub-meter electricity, and PayNow to Mum. Players start Day 20 with S$100 and must survive 11 days until payday on the 1st of the month without taking illegal Ah Long loans, tripping the 450W sub-meter, or hitting gastric ER from 4 straight days of plain Maggi.
+
+## Core Gameplay Systems
+1. **18:15 MRT Exit Commute Temptations:** 25 Singapore commute dilemmas protecting a locked weekday SimplyGo MRT/Bus reserve.
+2. **Uncle Lim #01-18 Veg Stall & FairValue 24H:** Yellow-sticker clearance deals, 5-buy Chop Card bonuses, and CDC -50% vouchers.
+3. **5x4 Shared HDB Fridge Puzzle:** Polyomino packing around roommate Bryan's giant meal-prep tubs.
+4. **450W Multi-Pot Kitchen (Potty Lah):** 36 discoverable Singapore recipes (`Blk 404 Wok-Pot Combo`, `Kopitiam Maggi Egg Special`, `DIY Cai Png Budget Trio`, `Creamy Laksa-Style Frank Mee`, `Warm Coconut Pengat Pisang`, etc.) under a live 450W SP sub-meter cap.
+5. **23:44 Night WhatsApp & Auntie Helen Stealth:** Swat ScamShield alerts, listen to Mum's voice notes, and hold 1s silently during corridor inspections.
+6. **Weekend Hustles & #BLH Daily Sprints:** Bugis Preloved Booth, PCN E-Bike Dash & Suntec Expo gigs on Days 25–26, plus deterministic SGT (UTC+8) 3-day Daily Sprints (`#BLH-YYMMDD`) and printable FairValue 24H Survival Receipts.
+
+## 4 Playable Roommates (All Unlockable Free)
+- **Ryan (CBD Exec):** S$100 start, S$5 weekday SimplyGo MRT/Bus (Free Day 1).
+- **Priya (Uni Scholar):** S$55 start, walks to campus for S$0 daily fare, 85% weekend gig pay (Free Day 1).
+- **Hafiz (E-Bike Rider):** S$60 start, +S$5 weekday lunch delivery quests cover daily upkeep, 60% weekend gig pay (Free via Heartland Tier 2).
+- **Chloe (Orchard Retail):** S$80 start, S$5 SimplyGo, +S$20 Orchard sales commission drops on Day 25 (Free via Heartland Tier 4).
+
+## Contact & Privacy
+- Website: https://brokelah.com/
+- Instant Web Demo: https://brokelah.com/play/
+- Support & Press: brokelah@kasstudio.id
+- Privacy Controller: KAS Studio (South Jakarta, Indonesia) — privacy@kasstudio.id

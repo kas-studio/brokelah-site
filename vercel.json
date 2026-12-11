@@ -1,0 +1,72 @@
+{
+  "cleanUrls": false,
+  "trailingSlash": false,
+  "regions": ["sin1"],
+  "rewrites": [
+    { "source": "/play", "destination": "/play/index.html" },
+    { "source": "/play/", "destination": "/play/index.html" },
+    { "source": "/play/game", "destination": "/play/game/index.html" },
+    { "source": "/play/game/", "destination": "/play/game/index.html" },
+    { "source": "/play/a", "destination": "/play/a/index.html" },
+    { "source": "/play/a/", "destination": "/play/a/index.html" },
+    { "source": "/play/b", "destination": "/play/b/index.html" },
+    { "source": "/play/b/", "destination": "/play/b/index.html" },
+    { "source": "/play/c", "destination": "/play/c/index.html" },
+    { "source": "/play/c/", "destination": "/play/c/index.html" },
+    { "source": "/blh", "destination": "/play/index.html" },
+    { "source": "/blh/", "destination": "/play/index.html" },
+    { "source": "/daily", "destination": "/play/index.html" },
+    { "source": "/challenge", "destination": "/play/index.html" },
+    { "source": "/harian", "destination": "/play/index.html" },
+    { "source": "/tantang", "destination": "/play/index.html" },
+    { "source": "/guide", "destination": "/guide.html" },
+    { "source": "/about", "destination": "/about.html" },
+    { "source": "/press", "destination": "/press.html" },
+    { "source": "/contact", "destination": "/contact.html" },
+    { "source": "/support", "destination": "/support.html" },
+    { "source": "/privacy", "destination": "/privacy.html" }
+  ],
+  "headers": [
+    {
+      "source": "/.well-known/apple-app-site-association",
+      "headers": [
+        { "key": "Content-Type", "value": "application/json; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    },
+    {
+      "source": "/.well-known/assetlinks.json",
+      "headers": [
+        { "key": "Content-Type", "value": "application/json; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    },
+    {
+      "source": "/app-ads.txt",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    },
+    {
+      "source": "/manifest.webmanifest",
+      "headers": [
+        { "key": "Content-Type", "value": "application/manifest+json; charset=utf-8" }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Vary", "value": "Accept" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    }
+  ]
+}

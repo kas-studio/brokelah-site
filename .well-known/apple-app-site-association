@@ -1,0 +1,21 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "BD259VM9YH.id.kasstudio.brokelah",
+        "paths": [
+          "/harian*",
+          "/tantang*",
+          "/play*",
+          "/blh*"
+        ]
+      }
+    ]
+  },
+  "webcredentials": {
+    "apps": [
+      "BD259VM9YH.id.kasstudio.brokelah"
+    ]
+  }
+}
