@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en-SG" data-edition="sg">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10242A" />
+    <title>Player Support, IAP Restore &amp; TestFlight Access – Broke Lah! | KAS Studio</title>
+    <meta
+      name="description"
+      content="Official Broke Lah!: Heartland Sim player support desk, App Store &amp; Google Play purchase restore help, monitored iOS TestFlight access, and PDPA / UU PDP data requests by KAS Studio."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://brokelah.com/support.html" />
+    <link rel="alternate" hreflang="en-SG" href="https://brokelah.com/support.html" />
+    <link rel="alternate" hreflang="en-MY" href="https://brokelah.com/support.html" />
+    <link rel="alternate" hreflang="x-default" href="https://brokelah.com/support.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Broke Lah!" />
+    <meta property="og:title" content="Player Support, IAP Restore &amp; TestFlight Access – Broke Lah! v1.3.2" />
+    <meta property="og:description" content="Official Broke Lah!: Heartland Sim player support desk, purchase restore help, monitored iOS TestFlight access, and PDPA / UU PDP data requests by KAS Studio." />
+    <meta property="og:url" content="https://brokelah.com/support.html" />
+    <meta property="og:image" content="https://brokelah.com/og-image.png?v=1220" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://brokelah.com/og-image.png?v=1220" />
+    <link rel="icon" type="image/png" href="/assets/favicon.png" />
+    <script defer src="https://admin.kasstudio.id/beacon.js" data-brand="broke-lah"></script>
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      body { font: 15.5px/1.64 'Avenir Next', 'SF Pro Rounded', 'Nunito', system-ui, sans-serif; color: #132227; background: #fbf7ee; margin: 0; }
+      header { background: linear-gradient(180deg, #10242a 0%, #16323a 100%); color: #fffdf8; border-bottom: 2.5px solid #091519; padding: 12px 20px; }
+      .bar { max-width: 820px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+      .brand { display: inline-flex; align-items: center; gap: 10px; color: #fffdf8; text-decoration: none; font-weight: 950; font-size: 15px; }
+      .brand img { width: 34px; height: 34px; border-radius: 9px; border: 2px solid #facc15; }
+      .nav-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+      .pill-btn { background: #facc15; color: #132227; text-decoration: none; font-size: 12.5px; font-weight: 950; padding: 7px 13px; border-radius: 999px; border: 2px solid #091519; }
+      .pill-btn.ghost { background: rgba(255,255,255,0.12); color: #fffdf8; border-color: rgba(255,255,255,0.28); }
+      main { max-width: 820px; margin: 28px auto 64px; padding: 0 18px; }
+      .card { background: #fffdf8; border: 2.5px solid #16262e; border-radius: 22px; padding: 26px 24px 30px; box-shadow: 0 4px 0 #16262e; margin-bottom: 20px; }
+      .kicker { display: inline-block; font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em; color: #115e59; background: #ccfbf1; border: 1.5px solid #0d9488; padding: 4px 11px; border-radius: 999px; margin-bottom: 10px; }
+      h1 { font-size: 27px; font-weight: 950; margin: 0 0 6px; line-height: 1.2; }
+      h2 { font-size: 19px; font-weight: 950; margin: 0 0 12px; color: #0f766e; }
+      .muted { color: #4b5d63; font-size: 14px; margin-top: 0; font-weight: 650; }
+      .field { margin-bottom: 14px; }
+      label { display: block; font-size: 12px; font-weight: 950; text-transform: uppercase; letter-spacing: 0.05em; color: #4b5d63; margin-bottom: 6px; }
+      input[type="text"], input[type="email"], select, textarea { width: 100%; padding: 11px 13px; border-radius: 13px; border: 2px solid #16262e; background: #f5efe1; font: 700 14.5px inherit; color: #132227; }
+      textarea { min-height: 96px; resize: vertical; }
+      .consent { display: flex; align-items: flex-start; gap: 10px; font-size: 12.5px; color: #4b5d63; margin: 12px 0; text-transform: none; letter-spacing: 0; font-weight: 600; cursor: pointer; }
+      .consent input { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; }
+      .submit-btn { width: 100%; min-height: 48px; border-radius: 14px; border: 2.5px solid #16262e; background: linear-gradient(180deg, #14b8a6 0%, #0f766e 100%); color: #fffdf8; font: 950 15px inherit; box-shadow: 0 4px 0 #16262e; cursor: pointer; }
+      .submit-btn:disabled { opacity: 0.65; cursor: progress; }
+      .status { margin-top: 14px; padding: 12px 14px; border-radius: 13px; font-weight: 800; border: 2px solid #0f766e; background: #ccfbf1; color: #0f766e; display: none; }
+      .status.err { border-color: #e11d48; background: #ffe4e6; color: #9f1239; }
+      .hidden { display: none !important; }
+      .hp-trap { position: absolute; left: -9999px; opacity: 0; pointer-events: none; }
+      a { color: #0f766e; font-weight: 850; }
+      code { background: #f3ece0; padding: 2px 6px; border-radius: 6px; font-size: 13.5px; }
+      footer { max-width: 820px; margin: 0 auto 44px; padding: 0 18px; font-size: 13px; color: #4b5d63; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-weight: 700; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <a class="brand" href="/">
+          <img src="/assets/app-icon.png" alt="Broke Lah! Icon" width="34" height="34" />
+          <span>BROKE LAH! • Player Support</span>
+        </a>
+        <div class="nav-pills">
+          <a class="pill-btn ghost" href="https://play.google.com/store/apps/details?id=id.kasstudio.brokelah" target="_blank" rel="noopener">Google Play</a>
+          <a class="pill-btn ghost" href="/privacy.html">Privacy Policy</a>
+          <a class="pill-btn" href="/">← Home</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="card">
+        <span class="kicker">KAS STUDIO • SINGAPORE PLAYER SUPPORT &amp; TESTFLIGHT DESK</span>
+        <h1>Broke Lah! Player Support &amp; Help Desk</h1>
+        <p class="muted">
+          Data Controller &amp; Publisher: <strong>KAS Studio</strong> (South Jakarta, Indonesia). All player support tickets, recipe pitches, App Store / Google Play purchase restores, and monitored iOS TestFlight requests for <strong>Broke Lah!</strong> (<code>KAS-17</code> • <code>id.kasstudio.brokelah</code>) are compiled and managed centrally in <strong>KAS Admin</strong> (<code>admin.kasstudio.id</code>) under the <strong>Singapore PDPA 2012</strong> and <strong>Indonesia UU No. 27/2022 (UU PDP)</strong>, with 1-to-1 replies sent from <strong>brokelah&#64;kasstudio.id</strong>.
+        </p>
+
+        <form id="sg-support-form" novalidate>
+          <input type="text" name="website_hp" id="sg-hp" class="hp-trap" tabindex="-1" autocomplete="off" />
+
+          <div class="field">
+            <label for="sg-cat">Request Category *</label>
+            <select id="sg-cat" required>
+              <option value="support">Player Support / Bug Report / Dish Suggestion</option>
+              <option value="demo_access">Monitored iOS TestFlight Seat Request</option>
+              <option value="billing_refund">In-App Purchase Restore Help (App Store / Google Play)</option>
+              <option value="press_screener">Press, Streamer &amp; Creator Kit</option>
+              <option value="partnership">Singapore Brand / Campus Partnership</option>
+              <option value="privacy_kids">Personal Data Access / Correction / Erasure (PDPA &amp; UU PDP)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="sg-platform">Device Platform *</label>
+            <select id="sg-platform" required>
+              <option value="android_play">Android (Live on Google Play Store)</option>
+              <option value="ios_testflight">iPhone / iPad (Apple TestFlight / App Store)</option>
+              <option value="web_screener">Web Browser (brokelah.com/play)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="sg-name">Your Name / Handle *</label>
+            <input id="sg-name" type="text" required placeholder="e.g. Ryan Tan" autocomplete="name" />
+          </div>
+
+          <div class="field">
+            <label for="sg-email">Primary Contact Email *</label>
+            <input id="sg-email" type="email" required placeholder="you@example.com" autocomplete="email" />
+          </div>
+
+          <div class="field hidden" id="sg-store-wrap">
+            <label for="sg-store-email" id="sg-store-label">Apple ID Email (for TestFlight invite) *</label>
+            <input id="sg-store-email" type="email" placeholder="apple-id@icloud.com" />
+          </div>
+
+          <div class="field">
+            <label for="sg-device">Device &amp; App Version (Optional)</label>
+            <input id="sg-device" type="text" placeholder="e.g. iPhone 15 / Pixel 9 • v1.3.2" />
+          </div>
+
+          <div class="field">
+            <label for="sg-msg">Details / Recipe Pitch / Bug Steps *</label>
+            <textarea id="sg-msg" required placeholder="Tell us what happened, which dish you want in Potty Lah, or what help you need..."></textarea>
+          </div>
+
+          <label class="consent">
+            <input id="sg-privacy" type="checkbox" required />
+            <span>I agree to <strong>KAS Studio</strong> compiling and processing this ticket in <strong>KAS Admin</strong> solely to resolve my request under the <a href="/privacy.html">Privacy Policy (PDPA 2012 &amp; UU PDP)</a>. *</span>
+          </label>
+
+          <label class="consent">
+            <input id="sg-marketing" type="checkbox" />
+            <span>Optional: Send me major Broke Lah! &amp; KAS Studio release updates (unchecked by default; withdraw anytime).</span>
+          </label>
+
+          <button class="submit-btn" type="submit" id="sg-submit">Submit Ticket to Broke Lah! Desk →</button>
+          <div id="sg-status" class="status" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Quick Troubleshooting &amp; Direct Contacts</h2>
+        <p class="muted" style="margin-bottom:10px">
+          • <strong>Restore Purchases:</strong> Open <em>Blk 404 Room &amp; VIP → VIP Shop</em> (or <em>Pause → VIP Shop</em>) while signed into the same Apple ID or Google Play account and tap <strong>Restore Purchases</strong>.<br />
+          • <strong>Stuck Screen / Audio After Call:</strong> Open <em>Pause (II)</em> and tap <strong>Refresh Screen</strong> — your current day and groceries are preserved.<br />
+          • <strong>Direct Support Alias:</strong> <a href="mailto:brokelah@kasstudio.id">brokelah&#64;kasstudio.id</a><br />
+          • <strong>Data Protection &amp; Erasure (DPO):</strong> <a href="mailto:privacy@kasstudio.id">privacy&#64;kasstudio.id</a> (<code>admin.kasstudio.id/privacy</code>)
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 KAS Studio (South Jakarta, Indonesia) • Broke Lah! (KAS-17)</span>
+      <span><a href="/privacy.html">Privacy (PDPA / UU PDP)</a> • <a href="/guide.html">43 recipes</a> • <a href="/">brokelah.com</a></span>
+    </footer>
+
+    <script>
+      (function () {
+        var catEl = document.getElementById('sg-cat');
+        var platEl = document.getElementById('sg-platform');
+        var storeWrap = document.getElementById('sg-store-wrap');
+        var storeInput = document.getElementById('sg-store-email');
+        var storeLabel = document.getElementById('sg-store-label');
+        var deviceInput = document.getElementById('sg-device');
+        var form = document.getElementById('sg-support-form');
+        var st = document.getElementById('sg-status');
+        var btn = document.getElementById('sg-submit');
+
+        var q = new URLSearchParams(window.location.search);
+        if (q.get('category') && catEl.querySelector('option[value="' + q.get('category') + '"]')) {
+          catEl.value = q.get('category');
+        }
+        if (q.get('v') && deviceInput && !deviceInput.value) {
+          deviceInput.value = 'Broke Lah! v' + q.get('v');
+        }
+
+        function syncStoreField() {
+          var needStore = catEl.value === 'demo_access' || catEl.value === 'billing_refund';
+          storeWrap.classList.toggle('hidden', !needStore);
+          storeInput.required = needStore;
+          var isPlay = platEl.value === 'android_play';
+          storeLabel.textContent = isPlay
+            ? 'Google Play Account Email (for purchase restore / testing) *'
+            : 'Apple ID Email (for TestFlight invite / restore) *';
+          storeInput.placeholder = isPlay ? 'your-play-account@gmail.com' : 'your-apple-id@icloud.com';
+        }
+        catEl.addEventListener('change', syncStoreField);
+        platEl.addEventListener('change', syncStoreField);
+        syncStoreField();
+
+        var ENDPOINTS = [
+          'https://admin.kasstudio.id/api/public/inquiries',
+          'https://kas-admin.vercel.app/api/public/inquiries'
+        ];
+
+        form.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          if (document.getElementById('sg-hp').value) return;
+          if (!document.getElementById('sg-privacy').checked) {
+            st.className = 'status err';
+            st.style.display = 'block';
+            st.textContent = 'Please tick the PDPA / UU PDP processing consent checkbox first.';
+            return;
+          }
+          var workEmail = document.getElementById('sg-email').value.trim();
+          var storeEmail = storeInput.value.trim() || workEmail;
+          var payload = {
+            gameSlug: 'broke-lah',
+            category: catEl.value,
+            platform: platEl.value,
+            fullName: document.getElementById('sg-name').value.trim(),
+            workEmail: workEmail,
+            storeAccountEmail: storeEmail,
+            separateStoreEmail: storeEmail.toLowerCase() !== workEmail.toLowerCase(),
+            deviceNote: deviceInput.value.trim(),
+            marketingOptIn: Boolean(document.getElementById('sg-marketing').checked),
+            privacyConsentVersion: 'pdpa-uupdp-2026.12',
+            sourceUrl: window.location.href,
+            utmSource: q.get('utm_source') || 'brokelah.com/support',
+            message: document.getElementById('sg-msg').value.trim()
+          };
+          btn.disabled = true;
+          var okData = null;
+          for (var i = 0; i < ENDPOINTS.length; i++) {
+            try {
+              var res = await fetch(ENDPOINTS[i], {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+              });
+              var d = await res.json().catch(function () { return {}; });
+              if (res.ok) { okData = d; break; }
+            } catch (_) {}
+          }
+          btn.disabled = false;
+          if (okData) {
+            st.className = 'status';
+            st.style.display = 'block';
+            st.textContent = 'Ticket received (' + (okData.ticketCode || 'Confirmed') + ')! KAS Studio Desk will reply from brokelah@kasstudio.id.';
+            form.reset();
+            syncStoreField();
+          } else {
+            st.className = 'status err';
+            st.style.display = 'block';
+            st.innerHTML = 'Could not reach KAS Admin right now. Please email <a href="mailto:brokelah@kasstudio.id">brokelah@kasstudio.id</a> directly.';
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

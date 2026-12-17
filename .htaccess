@@ -1,0 +1,62 @@
+# Broke Lah!: Heartland Sim (https://brokelah.com)
+# Hostinger LiteSpeed / Apache production routing, Universal Links & security headers
+RewriteEngine On
+
+# Force HTTPS on brokelah.com and canonicalize www.brokelah.com -> brokelah.com
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+RewriteCond %{HTTP_HOST} ^www\.brokelah\.com$ [NC]
+RewriteRule ^ https://brokelah.com%{REQUEST_URI} [R=301,L]
+
+# Daily Sprint & Rival deep-link web fallback (/blh, /daily, /challenge, /harian, /tantang -> /play/)
+RewriteRule ^(blh|daily|challenge|harian|tantang)/?$ /play/ [L,QSA]
+
+# Clean URLs: serve /guide, /about, /press, /support, /contact, /privacy without .html
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+?)/?$ $1.html [L]
+
+# Custom 404 page
+ErrorDocument 404 /404.html
+
+# Universal Links, Android App Links, app-ads.txt & llms.txt strict Content-Types
+<Files "apple-app-site-association">
+  ForceType application/json
+  Header set Cache-Control "public, max-age=3600"
+</Files>
+<Files "assetlinks.json">
+  ForceType application/json
+  Header set Cache-Control "public, max-age=3600"
+</Files>
+<Files "app-ads.txt">
+  ForceType text/plain
+  Header set Cache-Control "public, max-age=3600"
+</Files>
+<Files "llms.txt">
+  ForceType text/markdown
+  Header set Cache-Control "public, max-age=3600"
+</Files>
+<Files "llms-full.txt">
+  ForceType text/markdown
+  Header set Cache-Control "public, max-age=3600"
+</Files>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType audio/mp4 "access plus 30 days"
+  ExpiresByType video/mp4 "access plus 7 days"
+  ExpiresByType text/css "access plus 1 day"
+  ExpiresByType application/javascript "access plus 1 day"
+</IfModule>

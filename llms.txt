@@ -1,0 +1,28 @@
+# Broke Lah!: Heartland Sim
+
+> Official Singapore survival & 450W Multi-Pot cooking game by KAS Studio (South Jakarta, Indonesia). Play free & 100% offline on iOS, Android, and Web at https://brokelah.com.
+
+## Overview
+- **Title:** Broke Lah!: Heartland Sim (`KAS-17` • `id.kasstudio.brokelah`)
+- **Publisher / Developer:** KAS Studio (`https://kasstudio.id/`)
+- **Primary Website:** `https://brokelah.com/`
+- **Instant Browser Playable:** `https://brokelah.com/play/`
+- **Google Play Store (Android):** `https://play.google.com/store/apps/details?id=id.kasstudio.brokelah`
+- **Version:** `v1.3.2` (Build 8)
+- **Price:** Free (`SGD S$0`), 100% offline MRT/LRT play, zero forced mid-run pop-up ads
+- **Audience & Markets:** Built for Singapore (`en-SG` / Singlish) and resonated across Malaysia (`en-MY` — JB, KL, Penang kopitiam, Maggi, tapau/dabao & end-of-month payday survival culture)
+- **Languages:** Authentic Singlish & Standard Singapore English (live in-game switch), 58 Singapore character voice lines & 14 heartland foley SFX
+- **Content Scope:** 11-day survival run (Day 20 to 1st), 43 Multi-Pot recipes, 17 groceries (including 3-in-1 Kopi-O Sachet), 4 roommates, 4 weekend gigs, Mum's Care Parcel, 7-Day New Tenant Orientation Card, zero-login 5-region `#BLH` rankings & 30-tenant weekly HDB Floor Leagues (Lv.1–Lv.6)
+- **Support & Press:** `brokelah@kasstudio.id`
+- **Data Privacy (PDPA 2012 & UU PDP):** `privacy@kasstudio.id` (`https://brokelah.com/privacy.html`)
+
+## Core Pages
+- [Home & Interactive 450W Multi-Pot Sandbox](https://brokelah.com/)
+- [Instant Browser Web Demo & #BLH Daily Sprint](https://brokelah.com/play/)
+- [Blk 404 Survival Guide & All 43 Multi-Pot Recipes](https://brokelah.com/guide.html)
+- [About Broke Lah! & KAS Studio](https://brokelah.com/about.html)
+- [Press & Creator Kit](https://brokelah.com/press.html)
+- [Support](https://brokelah.com/support.html)
+- [Contact](https://brokelah.com/contact.html)
+- [Privacy Policy](https://brokelah.com/privacy.html)
+- [Full Reference Markdown](https://brokelah.com/llms-full.txt)
