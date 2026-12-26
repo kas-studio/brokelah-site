@@ -1,0 +1,15 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "id.kasstudio.brokelah",
+      "sha256_cert_fingerprints": [
+        "05:DD:23:88:44:A6:22:4F:98:4B:96:34:E5:A3:07:C8:19:9A:6D:05:10:59:12:C7:D2:48:0B:6A:E1:3A:53:E9",
+        "00:CC:34:2D:14:F6:9D:8F:95:82:98:83:51:5F:17:CA:86:83:13:B2:39:C3:71:4C:1E:3A:06:98:3B:B1:FF:9C",
+        "DB:5C:2E:D0:05:29:FD:89:55:F9:A7:4E:BE:0E:AB:E8:18:DF:EB:B2:61:E5:2E:A1:B9:FC:61:1D:2C:60:85:30",
+        "88:78:F8:F8:36:D0:76:D8:16:73:01:C1:C7:B1:60:EE:64:7B:5C:2A:7E:72:4A:97:81:2C:84:2D:67:EE:41:34"
+      ]
+    }
+  }
+]

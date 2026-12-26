@@ -1,0 +1,19 @@
+{
+  "image": "assets/atlas-workbench-sg.webp",
+  "width": 512,
+  "height": 256,
+  "frames": {
+    "pot_magiccom_top": {
+      "x": 0,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    },
+    "budi_lockbox": {
+      "x": 256,
+      "y": 0,
+      "w": 256,
+      "h": 256
+    }
+  }
+}
